@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datos de Transferencia</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      color: #333;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      max-width: 500px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #2a7f62;
+    }
+    .dato {
+      margin: 15px 0;
+    }
+    .etiqueta {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    .valor {
+      background: #e9ecef;
+      padding: 10px;
+      border-radius: 8px;
+      position: relative;
+    }
+    button {
+      margin-top: 5px;
+      padding: 6px 12px;
+      background-color: #2a7f62;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover {
+      background-color: #22674f;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Datos para Transferencia</h2>
+
+    <div class="dato">
+      <div class="etiqueta">Nombre</div>
+      <div class="valor" id="nombre">PAOLA ANDREA MOYANO OLAVE</div>
+      <button onclick="copiar('nombre')">Copiar</button>
+    </div>
+
+    <div class="dato">
+      <div class="etiqueta">RUT</div>
+      <div class="valor" id="rut">14344375-2</div>
+      <button onclick="copiar('rut')">Copiar</button>
+    </div>
+
+    <div class="dato">
+      <div class="etiqueta">Banco</div>
+      <div class="valor" id="banco">Banco prepago Tenpo</div>
+      <button onclick="copiar('banco')">Copiar</button>
+    </div>
+
+    <div class="dato">
+      <div class="etiqueta">Tipo de cuenta</div>
+      <div class="valor" id="tipo">Cuenta Vista</div>
+      <button onclick="copiar('tipo')">Copiar</button>
+    </div>
+
+    <div class="dato">
+      <div class="etiqueta">Número de cuenta</div>
+      <div class="valor" id="cuenta">111114344375</div>
+      <button onclick="copiar('cuenta')">Copiar</button>
+    </div>
+
+    <div class="dato">
+      <div class="etiqueta">Correo</div>
+      <div class="valor" id="correo">pmoyanoolave@gmail.com</div>
+      <button onclick="copiar('correo')">Copiar</button>
+    </div>
+  </div>
+
+  <script>
+    function copiar(id) {
+      const contenido = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(contenido).then(() => {
+        alert("Copiado: " + contenido);
+      });
+    }
+  </script>
+</body>
+</html>
